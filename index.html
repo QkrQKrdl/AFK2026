@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AFP 2026 기업 금융 및 자금 관리 트렌드 포털</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- TOP HEADER -->
+    <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-blue-600 p-2 rounded-lg text-white">
+                    <i data-lucide="line-chart" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <span class="font-bold text-lg tracking-tight block">AFP 2026 Treasury Portal</span>
+                    <span class="text-xs text-slate-400 block -mt-1">Corporate Finance, Liquidity & AI Integration</span>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span class="text-xs bg-slate-800 border border-slate-700 px-3 py-1 rounded-full text-slate-300 font-medium">
+                    기준 연도: 2026년
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full flex flex-col lg:flex-row gap-8">
+        
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="w-full lg:w-64 shrink-0">
+            <nav class="space-y-1 bg-white p-4 rounded-xl border border-slate-200 shadow-sm sticky top-24">
+                <p class="px-3 text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">메뉴</p>
+                
+                <button onclick="switchTab('dashboard')" id="btn-dashboard" class="tab-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors bg-blue-50 text-blue-700">
+                    <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                    <span>종합 대시보드</span>
+                </button>
+                
+                <button onclick="switchTab('ai-ready')" id="btn-ai-ready" class="tab-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+                    <i data-lucide="brain-circuit" class="w-5 h-5"></i>
+                    <span>AI 준비도 자가진단</span>
+                </button>
+                
+                <button onclick="switchTab('liquidity')" id="btn-liquidity" class="tab-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+                    <i data-lucide="wallet" class="w-5 h-5"></i>
+                    <span>유동성 현황 분석</span>
+                </button>
+                
+                <button onclick="switchTab('fraud')" id="btn-fraud" class="tab-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+                    <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                    <span>AI 사기 예방 시뮬레이터</span>
+                </button>
+
+                <button onclick="switchTab('analysis')" id="btn-analysis" class="tab-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+                    <i data-lucide="scale" class="w-5 h-5"></i>
+                    <span>입체적 의사결정 매트릭스</span>
+                </button>
+                
+                <div class="border-t border-slate-100 my-4 pt-4">
+                    <p class="px-3 text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">분석 출처 데이터</p>
+                    <div class="space-y-2 px-3 text-xs text-slate-500">
+                        <div class="flex items-start space-x-1.5">
+                            <i data-lucide="file-text" class="w-3.5 h-3.5 mt-0.5 shrink-0 text-slate-400"></i>
+                            <span>AFP Staff (2026-06-04)</span>
+                        </div>
+                        <div class="flex items-start space-x-1.5">
+                            <i data-lucide="file-text" class="w-3.5 h-3.5 mt-0.5 shrink-0 text-slate-400"></i>
+                            <span>AFP Liquidity Survey (2026)</span>
+                        </div>
+                        <div class="flex items-start space-x-1.5">
+                            <i data-lucide="file-text" class="w-3.5 h-3.5 mt-0.5 shrink-0 text-slate-400"></i>
+                            <span>AFP Staff (2026-05-29)</span>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="flex-1 min-w-0">
+            
+            <!-- TAB: OVERVIEW DASHBOARD -->
+            <div id="tab-dashboard" class="tab-content space-y-8">
+                <!-- Dashboard Welcome Banner -->
+                <div class="bg-gradient-to-r from-slate-900 to-blue-900 text-white p-8 rounded-2xl shadow-sm relative overflow-hidden">
+                    <div class="relative z-10 max-w-2xl">
+                        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-2">AFP 2026 자금부서 혁신 인사이트</h2>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            금리 변동성과 기술 혁신이 결합된 2026년 기업 금융 시장에서, 재무 리스크 통제와 스마트 자금 운용을 위한 핵심 지표와 전략 방향을 확인하세요.
+                        </p>
+                    </div>
+                    <div class="absolute right-0 bottom-0 top-0 w-1/3 opacity-10 pointer-events-none hidden md:block">
+                        <i data-lucide="trending-up" class="w-full h-full p-4"></i>
+                    </div>
+                </div>
+
+                <!-- Core Indicators Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">미국 내 기업 현금 잔고 증가율</p>
+                                <h3 class="text-3xl font-bold text-slate-900 mt-1">46%</h3>
+                            </div>
+                            <span class="p-2 bg-green-50 text-green-600 rounded-lg">
+                                <i data-lucide="trending-up" class="w-5 h-5"></i>
+                            </span>
+                        </div>
+                        <div class="mt-4 border-t border-slate-100 pt-3">
+                            <p class="text-xs text-slate-500">
+                                전년도 38%에서 급격히 상승. 시장 불확실성 증대로 인한 현금 확보 선호 경향 반영.
+                            </p>
+                            <span class="inline-block mt-2 text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-medium">출처: 2026 AFP Liquidity Survey</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">사기 통제 내 AI 도입 수준</p>
+                                <h3 class="text-3xl font-bold text-slate-900 mt-1">17%</h3>
+                            </div>
+                            <span class="p-2 bg-amber-50 text-amber-600 rounded-lg">
+                                <i data-lucide="shield-check" class="w-5 h-5"></i>
+                            </span>
+                        </div>
+                        <div class="mt-4 border-t border-slate-100 pt-3">
+                            <p class="text-xs text-slate-500">
+                                딥페이크 등 고도화된 사기 범죄 위협 증가에도 불구하고, 높은 비용 및 인프라 한계로 도입 저조.
+                            </p>
+                            <span class="inline-block mt-2 text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-medium">출처: AFP Staff (2026-05-29)</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">명문화된 자금 투자 정책 보유율</p>
+                                <h3 class="text-3xl font-bold text-slate-900 mt-1">75%</h3>
+                            </div>
+                            <span class="p-2 bg-blue-50 text-blue-600 rounded-lg">
+                                <i data-lucide="scroll" class="w-5 h-5"></i>
+                            </span>
+                        </div>
+                        <div class="mt-4 border-t border-slate-100 pt-3">
+                            <p class="text-xs text-slate-500">
+                                서면 규정을 철저히 지키며 단기 유동성 운용을 규격화하는 안정 지향형 자금 운용 기조 유지.
+                            </p>
+                            <span class="inline-block mt-2 text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-medium">출처: 2026 AFP Liquidity Survey</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Overview Section cards -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Card 1: AI Readiness -->
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <div class="flex items-center space-x-2 text-blue-800 font-semibold mb-4 text-base">
+                            <i data-lucide="cpu" class="w-5 h-5"></i>
+                            <span>자금 관리 부서의 AI 준비 태세 요약</span>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            대다수 기업은 은행이나 제3자 자금 관리 시스템(TMS)을 통해 AI 기능(예: 현금 흐름 매칭, 사기 방지 필터)을 간접적으로 활용하고 있습니다. 그러나 자체 시스템과 데이터를 접목한 고유 AI 도구를 직접 기획하고 도입하는 단계에 진입한 자금 부서는 극소수입니다. 
+                        </p>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            향후 독자적인 경쟁력을 갖추기 위해서는 보안이 확보된 데이터 저장 구조를 설계하고 내부 자금 담당자의 프롬프트 작성 역량 및 고유 도구 사용 숙련도를 적극적으로 육성해야 합니다.
+                        </p>
+                        <button onclick="switchTab('ai-ready')" class="text-xs font-bold text-blue-600 hover:text-blue-800 inline-flex items-center space-x-1">
+                            <span>자가진단 도구 바로가기</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+
+                    <!-- Card 2: Risk and Alternatives -->
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <div class="flex items-center space-x-2 text-slate-900 font-semibold mb-4 text-base">
+                            <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-500"></i>
+                            <span>신규 통화 자산(스테이블코인 등)의 냉혹한 한계</span>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            스테이블코인 및 토큰화 금융 자산은 차세대 결제 기술로 조명받고 있으나, 2026년 현재 단 1%의 기업만이 실질적인 비즈니스 파일럿 운용을 시행 중이며, 단 9%의 자금부서만이 내부적으로 연구 분석을 진행하고 있습니다. 
+                        </p>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            기존 현금성 자산의 압도적 지위, 규제 불확실성, 거래 상대방 리스크, 결제 인프라 신뢰성 등이 도입 확산의 치명적 장벽으로 작용하고 있음을 보여줍니다.
+                        </p>
+                        <button onclick="switchTab('liquidity')" class="text-xs font-bold text-blue-600 hover:text-blue-800 inline-flex items-center space-x-1">
+                            <span>자세한 유동성 보고서 분석 보기</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: AI READY SELF-DIAGNOSIS -->
+            <div id="tab-ai-ready" class="tab-content hidden space-y-8">
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="border-b border-slate-100 pb-4 mb-6">
+                        <h2 class="text-xl font-bold text-slate-900">기업 자금부서 전용 AI 자가 진단 평가 도구</h2>
+                        <p class="text-sm text-slate-500 mt-1">
+                            AFP Staff (2026-06-04) 리포트 기준 '3대 주요 집중 영역'을 중심으로 우리 부서의 시스템과 보안 인프라를 평가해 보세요.
+                        </p>
+                    </div>
+
+                    <!-- Diagnostic Questions -->
+                    <div id="quiz-container" class="space-y-6">
+                        <!-- Q1 -->
+                        <div class="bg-slate-50 p-4 rounded-lg border border-slate-100">
+                            <p class="font-semibold text-sm text-slate-800 mb-3">Q1. 데이터 저장 공간 및 접근 권한 관리 상태는 어떠합니까?</p>
+                            <div class="space-y-2">
+                                <label class="flex items-center space-x-3 bg-white p-2.5 rounded border border-slate-200 hover:bg-slate-50 cursor-pointer text-sm">
+                                    <input type="radio" name="q1" value="0" class="text-blue-600">
+                                    <span>폴더 격리나 세부 권한 통제가 명확하지 않고 공유 드라이브를 주로 씁니다.</span>
+                                </label>
+                                <label class="flex items-center space-x-3 bg-white p-2.5 rounded border border-slate-200 hover:bg-slate-50 cursor-pointer text-sm">
+                                    <input type="radio" name="q1" value="5" class="text-blue-600">
+                                    <span>조직 내부 보안 권한은 분류되어 있으나 AI 솔루션 연계를 위한 별도의 격리된 저장소는 미비합니다.</span>
+                                </label>
+                                <label class="flex items-center space-x-3 bg-white p-2.5 rounded border border-slate-200 hover:bg-slate-50 cursor-pointer text-sm">
+                                    <input type="radio" name="q1" value="10" class="text-blue-600">
+                                    <span>지적 재산이나 고객 데이터를 AI 솔루션 무단 접근으로부터 격리하고 인가가 완벽히 통제됩니다.</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Q2 -->
+                        <div class="bg-slate-50 p-4 rounded-lg border border-slate-100">
+                            <p class="font-semibold text-sm text-slate-800 mb-3">Q2. AI를 도입할 프로세스를 발굴하는 범위 기준은 어떻게 설정하나요?</p>
+                            <div class="space-y-2">
+                                <label class="flex items-center space-x-3 bg-white p-2.5 rounded border border-slate-200 hover:bg-slate-50 cursor-pointer text-sm">
+                                    <input type="radio" name="q2" value="0" class="text-blue-600">
+                                    <span>특별한 발굴 기준 없이 전사적 도입 기조에 맞춰 전체 프로세스 일괄 조정을 고려합니다.</span>
+                                </label>
+                                <label class="flex items-center space-x-3 bg-white p-2.5 rounded border border-slate-200 hover:bg-slate-50 cursor-pointer text-sm">
+                                    <input type="radio" name="q2" value="5" class="text-blue-600">
+                                    <span>일부 페인 포인트(Pain Point)를 선별 중이나 아직 기획 및 효과 분석 단계입니다.</span>
+                                </label>
+                                <label class="flex items-center space-x-3 bg-white p-2.5 rounded border border-slate-200 hover:bg-slate-50 cursor-pointer text-sm">
+                                    <input type="radio" name="q2" value="10" class="text-blue-600">
+                                    <span>경영진 시간을 가장 많이 소모하는 핵심 페인 포인트를 도출하여, 속도와 정확성이 모두 개선되는 구체적 성과 평가 기준(desired output)을 확립했습니다.</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Q3 -->
+                        <div class="bg-slate-50 p-4 rounded-lg border border-slate-100">
+                            <p class="font-semibold text-sm text-slate-800 mb-3">Q3. 부서 내 구성원들의 프롬프트 엔지니어링이나 AI 실험 숙련도는 어떻습니까?</p>
+                            <div class="space-y-2">
+                                <label class="flex items-center space-x-3 bg-white p-2.5 rounded border border-slate-200 hover:bg-slate-50 cursor-pointer text-sm">
+                                    <input type="radio" name="q3" value="0" class="text-blue-600">
+                                    <span>외부 벤더에 개발을 전적으로 아웃소싱하는 구조라 부서원들이 직접 실험할 여지가 없습니다.</span>
+                                </label>
+                                <label class="flex items-center space-x-3 bg-white p-2.5 rounded border border-slate-200 hover:bg-slate-50 cursor-pointer text-sm">
+                                    <input type="radio" name="q3" value="5" class="text-blue-600">
+                                    <span>일부 얼리어답터 구성원만 시도할 뿐이며 공인 교육 등 전사적인 역량 이전 체계는 부족합니다.</span>
+                                </label>
+                                <label class="flex items-center space-x-3 bg-white p-2.5 rounded border border-slate-200 hover:bg-slate-50 cursor-pointer text-sm">
+                                    <input type="radio" name="q3" value="10" class="text-blue-600">
+                                    <span>실무를 가장 잘 아는 구성원들이 직접 문제 발굴을 시도하도록 정기적으로 툴 사용 실험과 자체 테스트 기회를 제공합니다.</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Q4 -->
+                        <div class="bg-slate-50 p-4 rounded-lg border border-slate-100">
+                            <p class="font-semibold text-sm text-slate-800 mb-3">Q4. AI가 내놓은 출력(Output) 결과값에 대한 오류 검증 프로세스가 있습니까?</p>
+                            <div class="space-y-2">
+                                <label class="flex items-center space-x-3 bg-white p-2.5 rounded border border-slate-200 hover:bg-slate-50 cursor-pointer text-sm">
+                                    <input type="radio" name="q4" value="0" class="text-blue-600">
+                                    <span>기본적으로 AI 알고리즘의 판별 결과를 신뢰하며 수작업 재평가 절차는 생략합니다.</span>
+                                </label>
+                                <label class="flex items-center space-x-3 bg-white p-2.5 rounded border border-slate-200 hover:bg-slate-50 cursor-pointer text-sm">
+                                    <input type="radio" name="q4" value="5" class="text-blue-600">
+                                    <span>일부 대형 금액 거래나 중요 건에 대해서만 가끔씩 수작업 모니터링을 병행합니다.</span>
+                                </label>
+                                <label class="flex items-center space-x-3 bg-white p-2.5 rounded border border-slate-200 hover:bg-slate-50 cursor-pointer text-sm">
+                                    <input type="radio" name="q4" value="10" class="text-blue-600">
+                                    <span>전통적인 자금 관리 전문성을 갖춘 전문인력이 모든 AI 출력 결과에 개입하여 지속적인 이상징후 검사(Human-in-the-loop)를 제도화하였습니다.</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex justify-end">
+                        <button onclick="calculateReadiness()" class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-semibold text-sm flex items-center space-x-2 shadow-md transition-all">
+                            <span>자가진단 결과 산출하기</span>
+                            <i data-lucide="calculator" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- Diagnostic Result UI (Hidden by default) -->
+                    <div id="readiness-result" class="hidden mt-8 border-t border-slate-100 pt-8">
+                        <div class="bg-blue-50 p-6 rounded-xl border border-blue-100">
+                            <div class="flex items-center space-x-3 mb-4">
+                                <i data-lucide="clipboard-check" class="w-6 h-6 text-blue-700"></i>
+                                <h3 class="text-lg font-bold text-slate-900">당사 자금부서의 AI 준비 태세 평가 리포트</h3>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                                <div>
+                                    <p class="text-sm text-slate-600">총 자가진단 득점:</p>
+                                    <p class="text-4xl font-extrabold text-blue-800" id="readiness-score">0 / 40점</p>
+                                    <p class="mt-2 text-sm font-semibold text-slate-900" id="readiness-level">진단 수준 평가 중...</p>
+                                </div>
+                                <div class="bg-white p-4 rounded-lg border border-blue-100 shadow-sm">
+                                    <p class="text-xs font-bold text-blue-800 uppercase tracking-wider mb-1">AFP 가이드 권고 사항 (AFP 2026 AI-Ready Treasury)</p>
+                                    <p class="text-xs text-slate-600 leading-relaxed" id="readiness-feedback">
+                                        결과를 산출하면 여기에 적합한 맞춤 행동 지침이 출력됩니다.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: 2026 LIQUIDITY SURVEY -->
+            <div id="tab-liquidity" class="tab-content hidden space-y-8">
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="border-b border-slate-100 pb-4 mb-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h2 class="text-xl font-bold text-slate-900">2026년 자금·유동성 및 자산 운용 전략 보고</h2>
+                                <p class="text-sm text-slate-500 mt-1">
+                                    AFP의 21년 차 연례 설문 데이터 기반 시장 자금 보존 및 리스크 회피 지향 분석
+                                </p>
+                            </div>
+                            <span class="text-xs bg-slate-100 text-slate-600 px-3 py-1 rounded-full font-medium">
+                                Invesco 후원 조사
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-md font-bold text-slate-900 flex items-center space-x-1.5 mb-4">
+                                <i data-lucide="bar-chart-3" class="w-5 h-5 text-blue-600"></i>
+                                <span>미국 내 기업 현금 및 단기 보유 비중 추이 (2025 vs 2026)</span>
+                            </h3>
+                            <p class="text-xs text-slate-500 mb-6 leading-relaxed">
+                                금리 인하 정책 예단 불가 및 국제 분쟁 등 외부 경제 쇼크에 선제적으로 대처하기 위해, 상당수 재무 기업은 시중 투자를 축소하고 현금 자산을 재배치했습니다.
+                            </p>
+                            
+                            <!-- Custom Chart -->
+                            <div class="space-y-4 bg-slate-50 p-6 rounded-lg border border-slate-100">
+                                <div>
+                                    <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1">
+                                        <span>2025년 현금 보유 비중 증가 기업</span>
+                                        <span>38%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-200 h-6 rounded-md overflow-hidden">
+                                        <div class="bg-slate-400 h-full rounded-md" style="width: 38%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-semibold text-slate-900 mb-1">
+                                        <span>2026년 현금 보유 비중 증가 기업 (March 2026)</span>
+                                        <span class="text-blue-600 font-bold">46%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-200 h-6 rounded-md overflow-hidden">
+                                        <div class="bg-blue-600 h-full rounded-md transition-all duration-1000" style="width: 46%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cash Asset Strategies & Written Policies -->
+                        <div class="space-y-6">
+                            <div class="bg-slate-50 p-5 rounded-lg border border-slate-100">
+                                <h4 class="text-sm font-bold text-slate-900 flex items-center space-x-2 mb-2">
+                                    <i data-lucide="lock" class="w-4 h-4 text-emerald-600"></i>
+                                    <span>명문화된 자금 정책 규격화 수치 (75%)</span>
+                                </h4>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    시장의 변동성 위험을 완화하고 엄격한 자산 관리를 위해, 응답 기업의 4분의 3(75%)은 여전히 성문화된 투자 강제 가이드라인(written investment policy)을 견고히 이행하고 있습니다. 이 규격화 제도는 자금부서 리스크 분산 및 신용 위기 도래 시 기업 파산을 미연에 방지하는 척도입니다.
+                                </p>
+                            </div>
+
+                            <div class="bg-slate-50 p-5 rounded-lg border border-slate-100">
+                                <h4 class="text-sm font-bold text-slate-900 flex items-center space-x-2 mb-2">
+                                    <i data-lucide="coins" class="w-4 h-4 text-amber-500"></i>
+                                    <span>차세대 통화 자산(스테이블코인)의 보수적 진입 상태</span>
+                                </h4>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    결제 인프라나 실시간 단기 금융 자금 유동으로서 논의는 이어지지만, <span class="font-bold text-slate-900">도입 및 실질적 조율 단계는 단 1%</span>에 해당하며, 나머지 9% 또한 탐색적 정보 수집 단계입니다. 규제 통제의 불확실성과 세제 및 법적 불확실성이 해소되기 전에는 주변부(peripheral) 통계에 계속 머무를 수밖에 없습니다.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: AI FRAUD DETECT SIMULATOR -->
+            <div id="tab-fraud" class="tab-content hidden space-y-8">
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="border-b border-slate-100 pb-4 mb-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h2 class="text-xl font-bold text-slate-900">자금부서 AI 사기 제어 및 리스크 통제 시뮬레이터</h2>
+                                <p class="text-sm text-slate-500 mt-1">
+                                    AFP Payments Fraud and Control Survey (Truist 후원) 데이터 적용
+                                </p>
+                            </div>
+                            <span class="text-xs bg-red-50 text-red-600 border border-red-100 px-3 py-1 rounded-full font-medium">
+                                현행 사기 제어 내 AI 도입률: 단 17%
+                            </span>
+                        </div>
+                    </div>
+
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                        AI는 대량의 송금·승인 기록에서 이상금융 거래 징후(Unusual timing, communication anomalies)를 신속하게 가려내고 사기 적발 성능을 극대화합니다. 도입 장벽(도입 시 초기 세팅비, 검토 프로세스 등)과 사기 발생 시 기업이 입을 손실을 수치 대조하여 직접 타당성을 확인해보세요.
+                    </p>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- Inputs Panel -->
+                        <div class="bg-slate-50 p-6 rounded-xl border border-slate-100 space-y-4 lg:col-span-1">
+                            <h3 class="text-sm font-bold text-slate-900 mb-2">시뮬레이션 전제 변수 입력</h3>
+                            
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">연간 총 송금 결제액 (억 원)</label>
+                                <input type="number" id="sim-volume" value="500" class="w-full bg-white border border-slate-200 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">예상 연간 사기 노출률 (%)</label>
+                                <input type="number" step="0.01" id="sim-rate" value="0.05" class="w-full bg-white border border-slate-200 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <p class="text-[10px] text-slate-400 mt-0.5">※ 통상 0.01% ~ 0.10% 범위</p>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">AI 솔루션 예상 구축비 (만 원/연간)</label>
+                                <input type="number" id="sim-cost" value="4500" class="w-full bg-white border border-slate-200 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">AI 탑재 시 사기 위협 탐지성공률 (%)</label>
+                                <input type="number" id="sim-efficiency" value="85" class="w-full bg-white border border-slate-200 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+
+                            <button onclick="calculateFraudSim()" class="w-full py-2.5 bg-slate-900 text-white rounded font-semibold text-xs hover:bg-slate-800 transition-colors">
+                                시뮬레이션 계산하기
+                            </button>
+                        </div>
+
+                        <!-- Outputs Panel -->
+                        <div class="lg:col-span-2 space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="bg-rose-50 p-4 rounded-xl border border-rose-100">
+                                    <p class="text-xs font-semibold text-rose-700 uppercase tracking-wider">미도입 시 예상 피해 규모</p>
+                                    <h4 class="text-2xl font-bold text-rose-900 mt-1" id="sim-loss-no-ai">2,500 만 원</h4>
+                                    <p class="text-[10px] text-rose-600 mt-1">임직원 수작업 필터만 가동할 시 추정 노출 손실</p>
+                                </div>
+
+                                <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-100">
+                                    <p class="text-xs font-semibold text-emerald-700 uppercase tracking-wider">AI 도입 시 기대 잔존 피해</p>
+                                    <h4 class="text-2xl font-bold text-emerald-900 mt-1" id="sim-loss-ai">375 만 원</h4>
+                                    <p class="text-[10px] text-emerald-600 mt-1" id="sim-prevented-text">약 2,125 만 원 사기 예방 효과</p>
+                                </div>
+                            </div>
+
+                            <!-- ROI Analysis Box -->
+                            <div class="bg-slate-50 p-6 rounded-xl border border-slate-100">
+                                <h3 class="text-sm font-bold text-slate-900 mb-3">종합 가성비 분석 및 의사결정 제언</h3>
+                                <div id="sim-advice-container" class="text-xs text-slate-600 space-y-2 leading-relaxed">
+                                    사기를 방지해 얻는 재무적 기대 가치가 도입 솔루션 연간 비용과 대조됩니다.
+                                </div>
+                            </div>
+
+                            <!-- AFP Insights Checklist -->
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                                <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">AI 사기 예방 도입 시 부가적 가치</h4>
+                                <ul class="space-y-2 text-xs text-slate-600">
+                                    <li class="flex items-start space-x-2">
+                                        <i data-lucide="check-circle" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+                                        <span><strong>정교한 피싱 훈련 연계:</strong> 임직원 피싱 시뮬레이션에 결제 정보 탈취 유도를 모사한 정합성 높은 훈련 결합 가능.</span>
+                                    </li>
+                                    <li class="flex items-start space-x-2">
+                                        <i data-lucide="check-circle" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+                                        <span><strong>실시간 딥페이크 음성 적발:</strong> 대표이사 등 주요 임원의 임무 지시(BEC) 이메일 위조나 AI 복제 보이스 결제 가로채기 통제 고도화.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: MULTI-ANGLE DECISION MATRIX -->
+            <div id="tab-analysis" class="tab-content hidden space-y-8">
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="border-b border-slate-100 pb-4 mb-6">
+                        <h2 class="text-xl font-bold text-slate-900">편향 없는 자금 운영 의사결정을 위한 입체적 분석</h2>
+                        <p class="text-sm text-slate-500 mt-1">
+                            단순한 기술 예찬을 극복하고, 반론(Counter-argument), 2차 효과(Secondary effect), 그리고 타당한 예외를 분석합니다.
+                        </p>
+                    </div>
+
+                    <!-- Matrix Grid -->
+                    <div class="space-y-6">
+                        <!-- Dilemma 1 -->
+                        <div class="border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                            <div class="bg-slate-900 text-white p-4">
+                                <h3 class="text-sm font-bold">딜레마 A: 고유 AI 기술 도입(In-house) vs 시중 은행/아웃소싱 의존</h3>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200 bg-white text-xs">
+                                <div class="p-4 space-y-2">
+                                    <p class="font-bold text-slate-700">기본적 이점</p>
+                                    <p class="text-slate-600 leading-relaxed">
+                                        자사 고유 업무 방식(Workflow)에 정확히 밀착된 맞춤 필터 및 시나리오 통제가 가능하여 내부 데이터 유출 없이 최적화된 업무 효율을 성취할 수 있음.
+                                    </p>
+                                </div>
+                                <div class="p-4 space-y-2 bg-rose-50/50">
+                                    <p class="font-bold text-rose-900">반론 및 위험 요소 (1차 & 2차 효과)</p>
+                                    <p class="text-slate-600 leading-relaxed">
+                                        전용 클라우드 아키텍처 및 내부 IT 개발진 유지를 위한 대규모 재무 예산 확보 부담. 2차적으로는 고유 룰 관리의 부실 시 신종 위협 패턴 탐지에 기민하게 반응하지 못해 역으로 통제 사각지대가 생길 수 있음.
+                                    </p>
+                                </div>
+                                <div class="p-4 space-y-2 bg-blue-50/50">
+                                    <p class="font-bold text-blue-900">의사결정 예외 및 가이드라인</p>
+                                    <p class="text-slate-600 leading-relaxed">
+                                        거래 건수가 한정적이거나 소수 관리 인원으로 돌아가는 중소 규모 자금팀은, 자체 개발보다 주거래 은행의 자체 AI 알고리즘 방어벽 시스템(Bank-provided AI protection)에 전격 아웃소싱하는 것이 재무적 한계 하에서 최선의 예외적 대안임.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dilemma 2 -->
+                        <div class="border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                            <div class="bg-slate-900 text-white p-4">
+                                <h3 class="text-sm font-bold">딜레마 B: 과소 투자형 고율 현금 보유 vs 명문화 투자 가이드 준수 적극 단기 채권 매치</h3>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200 bg-white text-xs">
+                                <div class="p-4 space-y-2">
+                                    <p class="font-bold text-slate-700">기본적 이점</p>
+                                    <p class="text-slate-600 leading-relaxed">
+                                        2026년 기업 중 46%가 현금을 늘린 양상처럼, 유동성 가용 범위를 넓혀 은행 유동성 경색 돌발 변수에 즉각적인 대응 안전망 마련 가능.
+                                    </p>
+                                </div>
+                                <div class="p-4 space-y-2 bg-rose-50/50">
+                                    <p class="font-bold text-rose-900">반론 및 위험 요소 (1차 & 2차 효과)</p>
+                                    <p class="text-slate-600 leading-relaxed">
+                                        보유 현금의 실질가치 기회비용 잠식. 2차적으로는 과도한 현금 누적으로 주주 환원 및 R&D 미래 성장 동력 투자가 억제되어 중장기 기업 밸류에이션 저평가 가능성 노출.
+                                    </p>
+                                </div>
+                                <div class="p-4 space-y-2 bg-blue-50/50">
+                                    <p class="font-bold text-blue-900">의사결정 예외 및 가이드라인</p>
+                                    <p class="text-slate-600 leading-relaxed">
+                                        정해진 자금 규정(75%가 준수하는 서면 규정)을 준수하되, 자산 만기를 30~90일 단위로 쪼개어 운용하는 '상시 가용 단기 우량 머니마켓펀드(MMF)' 및 안전 등급 고위 크레딧 채권 조합을 병행함으로써 안전성과 실질 자산 증식을 동시에 타협해 정합성을 극대화해야 함.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs space-y-2">
+            <p>
+                본 포털의 모든 분석 및 데이터는 AFP(Association for Financial Professionals)의 2026 트렌드 보고서, 2026 유동성 서베이, AI 사기통제 백서 자료에 전적으로 기초합니다.
+            </p>
+            <p>
+                © 2026 Association for Financial Professionals, Inc. All rights reserved. Designed for Premium Treasury Innovation.
+            </p>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SCRIPTS -->
+    <script>
+        // Start Lucide Icons
+        window.onload = function() {
+            lucide.createIcons();
+            // Trigger initial simulator calculations
+            calculateFraudSim();
+        }
+
+        // Switch Tabs function
+        function switchTab(tabId) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            // Show requested tab content
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+            // Reset navigation button designs
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-50', 'text-blue-700');
+                btn.classList.add('text-slate-600', 'hover:bg-slate-50', 'hover:text-slate-900');
+            });
+
+            // Highlight the active button
+            const activeBtn = document.getElementById('btn-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-50', 'hover:text-slate-900');
+                activeBtn.classList.add('bg-blue-50', 'text-blue-700');
+            }
+        }
+
+        // Calculate AI Readiness score
+        function calculateReadiness() {
+            let totalScore = 0;
+            let checkedCount = 0;
+
+            const questions = ['q1', 'q2', 'q3', 'q4'];
+            questions.forEach(q => {
+                const checkedOption = document.querySelector(`input[name="${q}"]:checked`);
+                if (checkedOption) {
+                    totalScore += parseInt(checkedOption.value);
+                    checkedCount++;
+                }
+            });
+
+            if (checkedCount < 4) {
+                alert("아직 체크하지 않은 문항이 있습니다. 4가지 진단 평가를 모두 체크해주세요.");
+                return;
+            }
+
+            document.getElementById('readiness-result').classList.remove('hidden');
+            document.getElementById('readiness-score').innerText = `${totalScore} / 40점`;
+
+            let levelText = "";
+            let feedbackText = "";
+
+            if (totalScore <= 15) {
+                levelText = "초기 진입군 (Low Readiness) - 미숙 상태 및 보수적 의존";
+                feedbackText = "자사의 독자 데이터 보호 체계나 고유 AI 개발 경험이 극히 취약한 편입니다. 초기 무리한 자체 개발은 큰 예산 낭비와 컴플라이언스 붕괴를 초래할 수 있으니, 주거래 은행이나 검증된 전문 ERP 플랫폼의 AI 통합 사기 방지 옵션을 적극 활용하며 임직원의 프롬프트 교육 수준을 우선 확충하십시오. [자료: AFP Staff (2026-06-04)]";
+            } else if (totalScore <= 30) {
+                levelText = "중간 도약군 (Mid Readiness) - 페인 포인트 식별기";
+                feedbackText = "특정 실무 프로세스의 비효율 요인은 어느 정도 인지하고 있고 개선 목표가 식별되었으나 보안 인프라 혹은 결과값 최종 검증 거버넌스 보강이 추가로 수반되어야 합니다. 가장 시간이 오래 소모되는 단 하나의 페인 포인트부터 선택해 Pilot 형태로 도입하고 사기 위협 검토를 연계하는 점진적 모델을 수립하세요. [자료: AFP Staff (2026-06-04)]";
+            } else {
+                levelText = "최적 활성군 (High Readiness) - AI 리더형 자금부서";
+                feedbackText = "보안 분리가 정밀하게 이루어진 견고한 데이터 레이아웃과 수작업 개입식 인간 통제 루프(Human-in-the-loop) 검증 역량을 모두 갖춘 상태입니다. 앞으로 자사의 고유 자금 분석 예측 AI 에이전트를 실전에 투입하고 비즈니스 파트너로서 전략 기여도를 강화해 나갈 자격이 충분합니다. [자료: AFP Staff (2026-06-04)]";
+            }
+
+            document.getElementById('readiness-level').innerText = levelText;
+            document.getElementById('readiness-feedback').innerText = feedbackText;
+        }
+
+        // Calculate Fraud AI Simulator
+        function calculateFraudSim() {
+            const volumeBillions = parseFloat(document.getElementById('sim-volume').value) || 0;
+            const fraudRatePercent = parseFloat(document.getElementById('sim-rate').value) || 0;
+            const solCostTenThousand = parseFloat(document.getElementById('sim-cost').value) || 0;
+            const efficiencyPercent = parseFloat(document.getElementById('sim-efficiency').value) || 0;
+
+            // Compute values in Ten Thousand Won
+            const volumeTenThousand = volumeBillions * 100000000;
+            const simLossNoAi = (volumeTenThousand * (fraudRatePercent / 100)) / 10000; // to 만원
+            
+            const preventedAmount = simLossNoAi * (efficiencyPercent / 100);
+            const simLossAi = simLossNoAi - preventedAmount;
+
+            // Update UI text
+            document.getElementById('sim-loss-no-ai').innerText = `${Math.round(simLossNoAi).toLocaleString()} 만 원`;
+            document.getElementById('sim-loss-ai').innerText = `${Math.round(simLossAi).toLocaleString()} 만 원`;
+            document.getElementById('sim-prevented-text').innerText = `AI 도입 시 약 ${Math.round(preventedAmount).toLocaleString()} 만 원 상당의 사기 위험 사전 적발`;
+
+            // Advise logic based on ROI comparison
+            const netBenefit = preventedAmount - solCostTenThousand;
+            let adviceHTML = "";
+
+            if (netBenefit > 0) {
+                adviceHTML = `
+                    <p class="text-emerald-700 font-bold flex items-center space-x-1">
+                        <i class="w-4 h-4" data-lucide="check-circle-2"></i>
+                        <span>AI 도입 재무적 타당성 충족 (연간 순 편익: +${Math.round(netBenefit).toLocaleString()} 만 원)</span>
+                    </p>
+                    <p class="mt-1">
+                        위 계산 결과, 방어할 수 있는 사기 위험 방지 편익이 솔루션 연간 임차 및 관리 비용보다 큽니다. 대형 송금 위주이거나 딥페이크 사기에 빈번하게 위협받는 구조이므로, 과감히 전용 AI 통제 로드맵을 구축하고 예방에 나서는 것이 합리적입니다. 
+                        <strong>[출처: AFP Staff (2026-05-29) - Truist 리서치 자료 적용]</strong>
+                    </p>
+                `;
+            } else {
+                adviceHTML = `
+                    <p class="text-amber-700 font-bold flex items-center space-x-1">
+                        <i class="w-4 h-4" data-lucide="alert-triangle"></i>
+                        <span>직접 구축 비용 과다 리스크 우려 (연간 순 편익: ${Math.round(netBenefit).toLocaleString()} 만 원)</span>
+                    </p>
+                    <p class="mt-1 font-medium">
+                        ※ 1차적 산술 계산상으로는 솔루션 비용이 사기 감소액보다 높으나, <strong>브랜드 신뢰 훼손 및 일회성 사기로 인한 기업 존폐 위험성</strong>의 우회 가치를 검토해야 합니다.
+                    </p>
+                    <p class="mt-1">
+                        따라서 이러한 소규모/소액 자금 환경의 기업은 자체 솔루션 구축 대신, 은행이나 결제 게이트웨이 파트너사가 간접적으로 무상/저비용 제공하는 밴더 통합형 AI 사기 감지 파이프라인을 선택적으로 차용하는 대안이 우월합니다. 
+                        <strong>[출처: AFP Staff (2026-05-29) "AI Can Strengthen Fraud Controls"]</strong>
+                    </p>
+                `;
+            }
+
+            document.getElementById('sim-advice-container').innerHTML = adviceHTML;
+            // Re-render icons if any in the generated advice
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
